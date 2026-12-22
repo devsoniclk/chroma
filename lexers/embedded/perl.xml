@@ -111,9 +111,12 @@
       <rule pattern="%=?(?=\s)">
         <token type="Operator"/>
       </rule>
-      <rule pattern="[$@%#]+">
+      <rule pattern="[$@%#]+(?=[\w:])">
         <token type="NameVariable"/>
         <push state="varname"/>
+      </rule>
+      <rule pattern="[$@%#]+">
+        <token type="Text"/>
       </rule>
       <rule pattern="0_?[0-7]+(_[0-7]+)*">
         <token type="LiteralNumberOct"/>

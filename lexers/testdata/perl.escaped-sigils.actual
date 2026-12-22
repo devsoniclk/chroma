@@ -1,0 +1,9 @@
+my @fields = split /\s+/, $line;
+my $ref = \@fields;
+my %seen;
+if ($line =~ m|[\$\@\%]|) {
+    $seen{$1}++;
+}
+my $mod = $x % $y;
+print @ARGV, "\@";
+my $count = $#fields;
